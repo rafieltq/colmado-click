@@ -1,0 +1,13 @@
+.error-campo {
+  color: #b00020;
+  font-size: 0.9rem;
+  margin: 0.25rem 0 0.75rem;
+}
+.error-campo:empty { margin: 0; }
+.error-campo:not(:empty)::before { content: "⚠ "; }
+
+input.campo-invalido,
+textarea.campo-invalido {
+  border: 2px solid #b00020;
+  background-color: #fff5f5;
+}
