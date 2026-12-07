@@ -1,6 +1,13 @@
-// un cambio
 const campoBuscador = document.getElementById("buscar-servicios");
 
-campoBuscador.addEventListener("input", () => {
-  console.log(campoBuscador.value); // temporal, solo para comprobar
-});
+if (campoBuscador) {
+  campoBuscador.addEventListener("input", () => {
+    let coincidencias = 0;
+    document.querySelectorAll(".servicio").forEach((servicio) => {
+      const coincide = coincideServicio(servicio.dataset.nombre, campoBuscador.value);
+      servicio.hidden = !coincide;
+      if (coincide) coincidencias++;
+    });
+    document.getElementById("sin-resultados").hidden = coincidencias > 0;
+  });
+}
