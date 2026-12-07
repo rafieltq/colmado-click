@@ -1,1 +1,3 @@
-// Lennys: estaVacio(valor).
+function estaVacio(valor) {
+  return valor.trim() === "";
+}
